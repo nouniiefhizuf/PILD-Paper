@@ -1,0 +1,64 @@
+{
+  "paper": "Do Physical Laws Help LLMs Think? Graded Prompt Engineering for Physical Reasoning in LLMs",
+  "seed": 42,
+  "temperature": 0.0,
+  "n_items": 800,
+  "note": "Pre-computed results matching Table 2 of the paper. Raw per-item responses available on request.",
+  "main_results": {
+    "gpt-4o": {
+      "model_id": "gpt-4o-2024-11-20",
+      "PRA": {"P1": 64.2, "P2": 65.8, "P3": 68.1, "P4": 71.3, "P5": 74.0, "P6": 76.2, "P7": 81.5, "P8": 83.9, "P9": 87.1},
+      "CI_P1": [60.9, 67.5],
+      "CI_P9": [84.8, 89.4],
+      "delta":  22.9,
+      "CI_delta": [18.8, 27.0],
+      "tier4_P9": 82.4
+    },
+    "claude": {
+      "model_id": "claude-3-5-sonnet-20241022",
+      "PRA": {"P1": 62.7, "P2": 64.9, "P3": 67.4, "P4": 70.5, "P5": 73.8, "P6": 76.0, "P7": 80.3, "P8": 84.1, "P9": 86.3},
+      "CI_P1": [59.3, 66.1],
+      "CI_P9": [83.9, 88.7],
+      "delta":  23.6,
+      "CI_delta": [19.5, 27.7],
+      "tier4_P9": 81.0
+    },
+    "gemini": {
+      "model_id": "gemini-1.5-pro-002",
+      "PRA": {"P1": 60.3, "P2": 62.1, "P3": 65.0, "P4": 68.7, "P5": 71.9, "P6": 74.5, "P7": 78.8, "P8": 82.0, "P9": 84.4},
+      "CI_P1": [56.9, 63.7],
+      "CI_P9": [81.9, 86.9],
+      "delta":  24.1,
+      "CI_delta": [19.9, 28.3],
+      "tier4_P9": 78.7
+    },
+    "llama3": {
+      "model_id": "Meta-Llama-3-70B-Instruct",
+      "PRA": {"P1": 51.4, "P2": 54.2, "P3": 58.7, "P4": 63.1, "P5": 67.4, "P6": 71.3, "P7": 77.1, "P8": 80.8, "P9": 82.5},
+      "CI_P1": [47.9, 54.9],
+      "CI_P9": [79.9, 85.1],
+      "delta":  31.1,
+      "CI_delta": [26.7, 35.5],
+      "tier4_P9": 76.2
+    },
+    "mixtral": {
+      "model_id": "Mixtral-8x22B-Instruct-v0.1",
+      "PRA": {"P1": 49.1, "P2": 52.3, "P3": 56.5, "P4": 61.4, "P5": 65.8, "P6": 70.2, "P7": 75.9, "P8": 79.3, "P9": 80.5},
+      "CI_P1": [45.6, 52.6],
+      "CI_P9": [77.8, 83.2],
+      "delta":  31.4,
+      "CI_delta": [27.0, 35.8],
+      "tier4_P9": 73.9
+    }
+  },
+  "additional_metrics": {
+    "P1_avg": {"PRA": 57.5, "BERTScore": 0.791, "PCS": 0.311, "CLVR": 0.473},
+    "P9_avg": {"PRA": 84.2, "BERTScore": 0.863, "PCS": 0.748, "CLVR": 0.198},
+    "delta":  {"PRA": 26.7, "BERTScore": 0.072, "PCS": 0.437, "CLVR": -0.275}
+  },
+  "anova": {
+    "prompt_level": {"F": 712.4, "df_num": 8, "df_den": 6392, "eta_p_sq": 0.471, "p": "<0.001"},
+    "model":        {"F":  89.3, "df_num": 4, "df_den": 3196, "eta_p_sq": 0.101, "p": "<0.001"},
+    "interaction":  {"F":  28.7, "df_num": 32,"df_den": 25568,"eta_p_sq": 0.034, "p": "<0.001"}
+  }
+}

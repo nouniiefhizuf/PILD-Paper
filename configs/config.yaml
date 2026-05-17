@@ -1,0 +1,84 @@
+# ============================================================
+# PILD Evaluation Configuration
+# All paper experiments use these exact settings.
+# ============================================================
+
+# ── Reproducibility ─────────────────────────────────────────
+seed: 42
+temperature: 0.0          # ALL models run at temp=0.0
+
+# ── Models ──────────────────────────────────────────────────
+models:
+  gpt4o:
+    name: gpt-4o-2024-11-20
+    provider: openai
+    temperature: 0.0
+    max_tokens: 1024
+    top_p: 1.0
+
+  claude:
+    name: claude-3-5-sonnet-20241022
+    provider: anthropic
+    temperature: 0.0
+    max_tokens: 1024
+
+  gemini:
+    name: gemini-1.5-pro-002
+    provider: google
+    temperature: 0.0
+    max_output_tokens: 1024
+
+  llama3:
+    name: Meta-Llama-3-70B-Instruct
+    provider: together
+    temperature: 0.0
+    max_tokens: 1024
+
+  mixtral:
+    name: Mixtral-8x22B-Instruct-v0.1
+    provider: together
+    temperature: 0.0
+    max_tokens: 1024
+
+# ── Dataset ─────────────────────────────────────────────────
+dataset:
+  path: data/physreason800.jsonl
+  train_split: 0.80
+  test_split:  0.20
+  tiers: [1, 2, 3, 4]
+  sources:
+    sciq_path:    data/sciq/
+    scieval_path: data/scieval/
+    simvig_path:  data/simvignettes_200.jsonl
+  items_per_tier: 200
+  total_items:    800
+
+# ── Prompt levels ───────────────────────────────────────────
+prompts:
+  levels: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  lambda_anneal_steps: 50000   # kept for compatibility
+
+# ── Evaluation ──────────────────────────────────────────────
+evaluation:
+  metrics: [PRA, BERTScore, PCS, CLVR]
+  pra_tolerance: 0.05          # ±5% for numeric answers
+  bertscore_model: roberta-large
+  bertscore_layer: 17
+  pcs_judge_model: gpt-4o-2024-11-20
+  pcs_judge_samples: 200       # items re-validated by human raters
+  numeric_answer_regex: '[-+]?\d*\.?\d+'
+
+# ── Statistical tests ───────────────────────────────────────
+stats:
+  test: wilcoxon                # paired Wilcoxon signed-rank
+  alternative: greater
+  correction: holm-bonferroni
+  alpha: 0.05
+  effect_size: matched_pairs_r  # r = Z / sqrt(N)
+
+# ── Output ──────────────────────────────────────────────────
+output:
+  results_dir: results/
+  tables_dir:  results/tables/
+  figures_dir: results/figures/
+  save_raw_responses: true
