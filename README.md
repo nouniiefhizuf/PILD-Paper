@@ -363,14 +363,12 @@ prompts:
 If you use PhysReason-800, the P1–P9 taxonomy, or the PCS metric in your work, please cite:
 
 ```bibtex
-@article{soltani2025physicalprompts,
+@article{
   title     = {Do Physical Laws Help {LLM}s Think? Graded Prompt Engineering
                for Physical Reasoning in Large Language Models},
-  author    = {Soltani, Ahmed and Chanchah, Ryan and Darghouth, Skander
-               and {Ben Rejeb}, Khalil},
-  journal   = {CS321 \& Prompt Engineering, South Mediterranean University},
-  year      = {2025},
-  url       = {https://github.com/nouniiefhizuf/pild-evaluation}
+  author    = {Soltani Ahmed and Chanchah Ryan and Darghouth Skander
+               and Ben Rejeb Khalil},
+  url       = {[https://github.com/nouniiefhizuf/pild-evaluation](https://github.com/nouniiefhizuf/PILD-Paper/blob/main/README.md)}
 }
 ```
 
@@ -385,13 +383,6 @@ SciQ is CC BY-NC 3.0; SciEval is MIT. See [`data/LICENSES.md`](data/LICENSES.md)
 
 ---
 
-## 🤝 Acknowledgements
-
-We thank Prof. Abdeldjalil Labed for supervision and guidance, and the 14 expert
-validators who completed our questionnaire. We also thank the maintainers of
-[AllenAI SciQ](https://allenai.org/data/sciq),
-[OpenDFM SciEval](https://github.com/OpenDFM/SciEval), and
-[PyBullet](https://pybullet.org) for making their resources publicly available.
 
 ---
 
